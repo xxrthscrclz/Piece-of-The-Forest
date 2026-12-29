@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piece of The Forest</title>
+<meta name="description" content="기억을 잃고 섬에서 눈을 뜬 주인공이 아홉 원소를 찾아 떠나는 3D 어드벤처. Mac · Windows용 무료 다운로드.">
+<meta property="og:title" content="Piece of The Forest">
+<meta property="og:description" content="아홉 원소를 찾아 떠나는 3D 어드벤처. Mac · Windows용 무료 다운로드.">
+<meta property="og:image" content="https://xxrthscrclz.github.io/Piece-of-The-Forest/images/cover.jpg">
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face { font-family: Jua; src: url(fonts/jua.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Gowun Dodum"; src: url(fonts/gowun.woff2) format("woff2"); font-display: swap; }
+:root { --paper: #fbf3dc; --paper-deep: #f1e3bd; --ink: #3d2c1c; --soft: #6d5a43; --wood: #9a5a24; --leaf: #2f6b3c; --teal: #17565c; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.75 "Gowun Dodum", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+h1, h2, h3, .btn, .key, .tag { font-family: Jua, "Apple SD Gothic Neo", sans-serif; font-weight: 400; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--leaf); }
+.wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+.hero { position: relative; min-height: min(100svh, 860px); background: #4aa3e6 url(images/cover.jpg) center 78% / cover; display: flex; align-items: flex-end; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 58%; background: linear-gradient(transparent, rgba(16, 38, 58, .78)); }
+.hero .wrap { position: relative; z-index: 1; padding: 0 0 52px; color: #fff; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; justify-content: space-between; }
+.hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero > .logo { position: absolute; left: 50%; top: 22px; width: min(400px, 70vw, 34vh); transform: translateX(-50%); }
+.pair figure { margin: 0; } .pair figcaption { margin-top: 10px; font: 400 19px/1.4 Jua, sans-serif; }
+.hero p { margin: 0; font: 400 clamp(22px, 3vw, 32px)/1.4 Jua, sans-serif; text-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+.btn { display: inline-block; padding: 15px 34px; border: 3px solid #f6d98c; border-radius: 999px; background: var(--teal); color: #fff; font-size: 23px; line-height: 1.3; text-decoration: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); transition: background .15s; }
+.btn:hover { background: #1f727a; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #ffd75e; outline-offset: 3px; }
+.gets { display: flex; flex-wrap: wrap; gap: 18px; }
+.get small { display: block; margin-top: 10px; text-align: center; font-size: 15px; color: #f3efe2; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+section { padding: 76px 0; }
+h2 { margin: 0 0 30px; font-size: clamp(28px, 4vw, 38px); line-height: 1.25; }
+.chapter { display: grid; grid-template-columns: 1.55fr 1fr; gap: 34px; align-items: center; margin-bottom: 44px; }
+.chapter:nth-of-type(even) { grid-template-columns: 1fr 1.55fr; } .chapter:nth-of-type(even) .shot { order: 2; }
+.shot { border-radius: 14px; border: 5px solid var(--wood); box-shadow: 0 10px 26px rgba(80, 50, 15, .22); overflow: hidden; }
+.chapter h3 { margin: 4px 0 8px; font-size: 27px; }
+.chapter p { margin: 0; color: var(--soft); }
+.tag { font-size: 17px; color: var(--c); }
+.pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.band { background: var(--paper-deep); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.steps li { counter-increment: s; background: var(--paper); border-radius: 14px; padding: 22px 22px 24px; }
+.steps li::before { content: counter(s); font: 400 30px/1 Jua, sans-serif; color: var(--wood); }
+.os { margin: 0 0 16px; font-size: 25px; } .steps + .note + .os { margin-top: 48px; }
+.steps b { display: block; margin: 8px 0 4px; font: 400 21px/1.35 Jua, sans-serif; }
+.steps span { color: var(--soft); font-size: 16px; line-height: 1.65; display: block; }
+.note { margin: 24px 0 0; padding: 16px 20px; border-left: 5px solid var(--wood); background: var(--paper); border-radius: 0 10px 10px 0; }
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 11px 20px; align-items: baseline; }
+dt { white-space: nowrap; } dd { margin: 0; color: var(--soft); }
+.key { display: inline-block; min-width: 34px; padding: 2px 10px; text-align: center; border-radius: 7px; background: #fff; border: 1px solid #d5bf8d; border-bottom-width: 3px; font-size: 16px; line-height: 1.5; }
+footer { background: #24382b; color: #dfe6d6; font-size: 15px; padding: 48px 0 56px; }
+footer h2 { font-size: 22px; margin-bottom: 14px; } footer a { color: #ffe08a; } footer ul { margin: 0; padding-left: 20px; } footer p { margin: 0 0 14px; }
+@media (max-width: 760px) {
+  section { padding: 54px 0; }
+  .chapter, .chapter:nth-of-type(even), .two { grid-template-columns: 1fr; gap: 18px; } .chapter:nth-of-type(even) .shot { order: 0; }
+  .two { gap: 44px; } .pair { grid-template-columns: 1fr; }
+  .hero { background-position: 62% center; } .hero .wrap { padding-bottom: 34px; } .gets, .get { width: 100%; } .btn { display: block; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="images/logo.webp" width="1000" height="487" alt="">
+  <div class="wrap">
+    <h1>Piece of The Forest</h1>
+    <p>기억을 잃고 눈뜬 섬,<br>아홉 원소를 찾아 떠나는 3D 어드벤처</p>
+    <div class="gets">
+      <div class="get"><a class="btn" href="https://github.com/xxrthscrclz/Piece-of-The-Forest/releases/latest/download/Piece-of-The-Forest.dmg">Mac용 다운로드</a><small>무료 · 1.6GB · 1.0</small></div>
+      <div class="get"><a class="btn" href="https://github.com/xxrthscrclz/Piece-of-The-Forest/releases/latest/download/Piece-of-The-Forest-Windows.zip">Windows용 다운로드</a><small>무료 · 1.6GB · 1.0 시험판</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <h2>세 원소, 세 세계</h2>
+  <article class="chapter"><img class="shot" src="images/forest.jpg" width="1600" height="900" alt="큰 나무와 분수가 있는 마을 광장 위로 초록빛 용이 나는 모습">
+    <div><span class="tag" style="--c:#2f6b3c">1장 아이비</span><h3>숲의 섬</h3><p>천 년을 산 나무 아래의 마을. 이웃의 부탁과 동굴의 수수께끼, 숲의 수호자 푸르미르.</p></div></article>
+  <article class="chapter"><img class="shot" src="images/sea.jpg" width="1600" height="900" alt="바다 위 바위와 돌다리로 이어진 도시 해오름과 큰 돛배">
+    <div><span class="tag" style="--c:#1c5f94">2장 아쿠아</span><h3>폭풍 너머의 도시 해오름</h3><p>바다 밑에서 떠오른 배 「물마루」, 멈춰 선 파도, 물의 수호자 비오라.</p></div></article>
+  <article class="chapter"><img class="shot" src="images/sky.jpg" width="1600" height="900" alt="구름 위에 떠 있는 섬 마을 구름뜰">
+    <div><span class="tag" style="--c:#1f6f5f">3장 브리즈</span><h3>구름 위의 마을 구름뜰</h3><p>푸른 수리 높새의 등에 올라 닿는 하늘 마을, 먹구름에 물든 아우 된바람.</p></div></article>
+  <div class="pair"><figure><img class="shot" src="images/ride.jpg" width="1100" height="619" alt="용의 등에 올라 섬 위를 나는 화면" loading="lazy"><figcaption>수호자 비행</figcaption></figure><figure><img class="shot" src="images/skill.jpg" width="1100" height="619" alt="창을 꽂아 바람의 원을 펼친 주인공" loading="lazy"><figcaption>무기 넷과 원소 기술</figcaption></figure><figure><img class="shot" src="images/night.jpg" width="1100" height="619" alt="등불과 불꽃놀이가 켜진 마을의 밤" loading="lazy"><figcaption>밤의 축제</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <h2>설치</h2>
+  <h3 class="os">Mac</h3>
+  <ol class="steps">
+    <li><b>파일 열기</b><span>받은 DMG를 두 번 클릭</span></li>
+    <li><b>응용 프로그램에 넣기</b><span>창 안의 게임 아이콘을 Applications 폴더로 끌어다 놓기</span></li>
+    <li><b>한 번 실행</b><span>「열지 않음」 경고가 뜨면 「완료」 클릭. 「휴지통으로 이동」은 누르지 않기</span></li>
+    <li><b>실행 허용</b><span>시스템 설정 → 개인정보 보호 및 보안 → 아래쪽의 「그래도 열기」 → 암호 입력</span></li>
+  </ol>
+  <p class="note">경고는 Apple에 유료로 등록하지 않은 앱에 모두 뜨는 안내입니다. 허용은 처음 한 번이면 됩니다.</p>
+  <h3 class="os">Windows</h3>
+  <ol class="steps">
+    <li><b>압축 풀기</b><span>받은 ZIP에서 오른쪽 클릭 → 「압축 풀기」. 압축을 풀지 않고 열면 실행 불가</span></li>
+    <li><b>실행</b><span>풀린 폴더 안의 「Piece of The Forest」 두 번 클릭. 폴더 안의 파일은 함께 보관</span></li>
+    <li><b>실행 허용</b><span>「Windows의 PC 보호」 창이 뜨면 「추가 정보」 → 「실행」 클릭</span></li>
+  </ol>
+  <p class="note">Windows용은 시험판입니다. 그래픽카드에 따라 실행이 안 되거나 화면이 다를 수 있습니다.</p>
+  <p class="note">처음 켤 때 한 번만 몇 분 준비합니다. 두 번째부터는 금방 열립니다.</p>
+</div></section>
+
+<section><div class="wrap two">
+  <div><h2>조작</h2>
+    <dl>
+      <dt><span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span></dt><dd>이동</dd>
+      <dt><span class="key">Shift</span> <span class="key">Space</span></dt><dd>질주 · 점프</dd>
+      <dt><span class="key">F</span></dt><dd>대화 · 획득 · 취침</dd>
+      <dt><span class="key">마우스 왼쪽</span></dt><dd>공격</dd>
+      <dt><span class="key">마우스 오른쪽</span> <span class="key">E</span> <span class="key">Q</span></dt><dd>기술 · 궁극기</dd>
+      <dt><span class="key">Tab</span> <span class="key">J</span> <span class="key">M</span></dt><dd>가방 · 수첩 · 지도</dd>
+      <dt><span class="key">H</span> <span class="key">Esc</span></dt><dd>전체 조작법 · 일시 정지와 종료</dd>
+    </dl></div>
+  <div><h2>권장 사양</h2>
+    <dl>
+      <dt>Mac</dt><dd>Apple 칩(M1 이후), macOS 13 이상</dd>
+      <dt>Windows</dt><dd>Windows 10 · 11 (64비트), Vulkan 지원 외장 그래픽카드</dd>
+      <dt>메모리</dt><dd>16GB</dd>
+      <dt>저장 공간</dt><dd>4GB</dd>
+      <dt>화면</dt><dd>전체 화면 전용</dd>
+      <dt>언어</dt><dd>한국어</dd>
+      <dt>인터넷</dt><dd>다운로드할 때만 필요</dd>
+    </dl></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>출처</h2>
+  <p>그림 · 3D 모델 · 음악의 일부는 생성형 AI로 제작했습니다.</p>
+  <ul>
+    <li>엔진: <a href="https://godotengine.org/license">Godot Engine</a> (MIT)</li>
+    <li>동작: <a href="https://zenodo.org/record/8127870">100STYLE</a> (Ian Mason, Sebastian Starke, Taku Komura, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>, 게임 인물에 맞게 수정) · CMU Graphics Lab Motion Capture Database · Quaternius (CC0)</li>
+    <li>소품: <a href="https://quaternius.com">Quaternius</a> (CC0) · 팔의 바탕 모형: MakeHuman (CC0)</li>
+    <li>소리: National Park Service · AntumDeluge · Vehicle (OpenGameArt, CC0)</li>
+    <li>글꼴: Jua · Gowun Dodum · Nanum Pen Script (SIL OFL 1.1)</li>
+  </ul>
+</div></footer>
+</body>
+</html>
